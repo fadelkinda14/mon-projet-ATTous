@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTous-Yennenga — Actualités</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .news-section { padding:100px 0; }
+    .news-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:48px; }
+    .filter-btn { padding:8px 20px; border-radius:30px; border:1.5px solid var(--line); font-size:12px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; cursor:pointer; background:var(--white); color:var(--stone); transition:all .2s; font-family:inherit; }
+    .filter-btn.active, .filter-btn:hover { background:var(--ink); color:var(--white); border-color:var(--ink); }
+
+    .news-featured { display:grid; grid-template-columns:1.6fr 1fr; gap:24px; margin-bottom:24px; }
+    .news-grid-3   { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+
+    .article-card { border-radius:4px; overflow:hidden; border:1px solid var(--line); background:var(--white); transition:box-shadow .3s,transform .3s; display:block; text-decoration:none; color:inherit; }
+    .article-card:hover { box-shadow:0 12px 40px rgba(0,0,0,.09); transform:translateY(-4px); }
+    .article-thumb { position:relative; overflow:hidden; }
+    .article-card.featured .article-thumb { height:300px; }
+    .article-card.medium  .article-thumb  { height:200px; }
+    .article-card.small   .article-thumb  { height:180px; }
+    .article-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+    .article-card:hover .article-thumb img { transform:scale(1.04); }
+    .article-chip { position:absolute; top:14px; left:14px; background:var(--amber); color:var(--white); font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:4px 10px; border-radius:2px; }
+    .article-body { padding:24px; }
+    .article-card.small .article-body { padding:18px 20px; }
+    .article-date  { font-size:11px; color:var(--stone); letter-spacing:1px; margin-bottom:8px; }
+    .article-body h3 { font-family:'Cormorant Garamond',serif; font-weight:700; line-height:1.25; color:var(--ink); margin-bottom:10px; }
+    .article-card.featured .article-body h3 { font-size:24px; }
+    .article-card.medium  .article-body h3  { font-size:20px; }
+    .article-card.small   .article-body h3  { font-size:17px; }
+    .article-body p   { font-size:13px; color:var(--stone); line-height:1.7; }
+    .article-link { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:12px; font-weight:600; color:var(--sage); letter-spacing:.5px; text-transform:uppercase; transition:color .2s,gap .2s; }
+    .article-card:hover .article-link { color:var(--amber); gap:10px; }
+
+    /* NEWSLETTER */
+    .newsletter { padding:80px 0; background:var(--sage-d); }
+    .newsletter .container { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .newsletter h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,3vw,42px); font-weight:700; color:var(--white); }
+    .newsletter h2 em { color:var(--amber-l); font-style:italic; }
+    .newsletter p { color:rgba(255,255,255,.55); margin-top:12px; font-size:15px; line-height:1.7; }
+    .nl-form { display:flex; gap:12px; }
+    .nl-form input { flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:3px; padding:13px 18px; color:var(--white); font-family:inherit; font-size:14px; outline:none; transition:border-color .2s; }
+    .nl-form input::placeholder { color:rgba(255,255,255,.3); }
+    .nl-form input:focus { border-color:var(--amber); }
+
+    @media(max-width:1024px){
+      .news-featured { grid-template-columns:1fr; }
+      .news-grid-3   { grid-template-columns:1fr 1fr; }
+      .newsletter .container { grid-template-columns:1fr; gap:32px; }
+    }
+    @media(max-width:768px){
+      .news-grid-3 { grid-template-columns:1fr; }
+      .nl-form { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+      <div class="nav-logo-name"><strong>ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+    </a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li>
+      <li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li>
+      <li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-ghost" style="padding:10px 20px;font-size:12px;">Bénévolat</a>
+      <a href="contact.html" class="btn btn-amber" style="padding:10px 20px;font-size:12px;">Faire un don</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-img">
+    <!-- IMAGE : images/programme2.jpg -->
+    <img src="images/programme2.jpg" alt="Actualités ATTous-Yennenga" />
+  </div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> › <span>Actualités</span></div>
+      <span class="tag">Restez informés</span>
+      <h1 class="page-title">Actualités &amp; <em>Événements</em></h1>
+      <p>Suivez toutes les nouvelles de l'ONG ATTous-Yennenga : événements, actions terrain et annonces.</p>
+    </div>
+  </div>
+</div>
+
+<section class="news-section">
+  <div class="container">
+    <div class="news-filters reveal">
+      <button class="filter-btn active">Tout</button>
+      <button class="filter-btn">Éducation</button>
+      <button class="filter-btn">Autonomisation</button>
+      <button class="filter-btn">Formation</button>
+      <button class="filter-btn">Événements</button>
+      <button class="filter-btn">Partenariats</button>
+    </div>
+
+    <!-- Articles vedettes -->
+    <div class="news-featured reveal">
+      <a href="#" class="article-card featured">
+        <div class="article-thumb">
+          <!-- IMAGE : images/programme2.jpg -->
+          <img src="images/programme2.jpg" alt="Bourses scolaires 2025" />
+          <span class="article-chip">Éducation</span>
+        </div>
+        <div class="article-body">
+          <div class="article-date">15 Mars 2025</div>
+          <h3>80 jeunes filles bénéficient de bourses scolaires pour l'année 2025</h3>
+          <p>ATTous-Yennenga a remis des bourses à 80 élèves méritantes issues de familles défavorisées, leur permettant de poursuivre leur scolarité dans cinq provinces du Burkina Faso.</p>
+          <span class="article-link">Lire l'article →</span>
+        </div>
+      </a>
+      <a href="#" class="article-card medium">
+        <div class="article-thumb">
+          <!-- IMAGE : images/impact.jpg -->
+          <img src="images/impact.jpg" alt="Forum Yennenga 2025" />
+          <span class="article-chip">Événement</span>
+        </div>
+        <div class="article-body">
+          <div class="article-date">2 Février 2025</div>
+          <h3>Lancement officiel du Forum Yennenga 2025</h3>
+          <p>500 jeunes femmes attendues pour deux jours de formations et d'échanges autour du leadership féminin.</p>
+          <span class="article-link">Lire →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Grille 3 articles -->
+    <div class="news-grid-3 reveal">
+      <a href="#" class="article-card small">
+        <div class="article-thumb">
+          <!-- IMAGE : images/programme.jpg -->
+          <img src="images/programme.jpg" alt="Centre alphabétisation Koudougou" />
+          <span class="article-chip">Formation</span>
+        </div>
+        <div class="article-body">
+          <div class="article-date">10 Janvier 2025</div>
+          <h3>Ouverture du 7e centre d'alphabétisation à Koudougou</h3>
+          <p>120 nouvelles femmes adultes vont accéder à la lecture et au calcul.</p>
+          <span class="article-link">Lire →</span>
+        </div>
+      </a>
+      <a href="#" class="article-card small">
+        <div class="article-thumb">
+          <!-- IMAGE : images/image17.jpg -->
+          <img src="images/image17.jpg" alt="Partenariat ONG" />
+          <span class="article-chip">Partenariat</span>
+        </div>
+        <div class="article-body">
+          <div class="article-date">5 Décembre 2024</div>
+          <h3>Nouveau partenariat avec une ONG internationale</h3>
+          <p>Un accord signé pour renforcer nos capacités d'intervention en milieu rural.</p>
+          <span class="article-link">Lire →</span>
+        </div>
+      </a>
+      <a href="#" class="article-card small">
+        <div class="article-thumb">
+          <!-- IMAGE : images/acceuille.jpg -->
+          <img src="images/acceuille.jpg" alt="Cérémonie remise bourses" />
+          <span class="article-chip">Autonomisation</span>
+        </div>
+        <div class="article-body">
+          <div class="article-date">20 Novembre 2024</div>
+          <h3>Cérémonie de remise des kits scolaires aux bénéficiaires</h3>
+          <p>200 élèves reçoivent fournitures et uniformes pour la rentrée 2024-2025.</p>
+          <span class="article-link">Lire →</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag" style="color:var(--amber-l)">Restez connectés</span>
+      <h2>Recevez nos <em>actualités</em></h2>
+      <p>Abonnez-vous à notre newsletter pour suivre toutes les nouvelles de l'ONG ATTous-Yennenga.</p>
+    </div>
+    <div class="reveal" style="transition-delay:.1s">
+      <div class="nl-form">
+        <input type="email" placeholder="Votre adresse email..." />
+        <button class="btn btn-amber">S'abonner →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+          <div class="nav-logo-name"><strong style="color:white">ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+        </a>
+        <p>Éduquer, autonomiser et transformer les vies au Burkina Faso depuis 2012.</p>
+        <div class="footer-socials"><a class="footer-social" href="#">📘</a><a class="footer-social" href="#">🐦</a><a class="footer-social" href="#">📸</a><a class="footer-social" href="#">▶️</a></div>
+      </div>
+      <div class="footer-col"><h5>Pages</h5><ul><li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li><li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li></ul></div>
+      <div class="footer-col"><h5>Agir</h5><ul><li><a href="contact.html">Faire un don</a></li><li><a href="contact.html">Bénévolat</a></li><li><a href="contact.html">Parrainer une élève</a></li></ul></div>
+      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="#">Statuts</a></li><li><a href="#">Rapport annuel</a></li><li><a href="#">Transparence</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ATTous-Yennenga — By KF — ONG Burkina Faso.</p><p>Fait avec ❤️ au Burkina Faso</p></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

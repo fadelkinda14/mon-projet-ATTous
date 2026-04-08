@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTous-Yennenga — Notre Équipe</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .team-section { padding:100px 0; }
+    .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:60px; }
+    .team-card { background:var(--white); border-radius:4px; overflow:hidden; border:1px solid var(--line); transition:box-shadow .3s,transform .3s; }
+    .team-card:hover { box-shadow:0 16px 48px rgba(0,0,0,.1); transform:translateY(-5px); }
+    .team-photo { height:220px; overflow:hidden; }
+    .team-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform .4s; }
+    .team-card:hover .team-photo img { transform:scale(1.05); }
+    .team-info { padding:26px 22px; }
+    .team-info h3  { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; margin-bottom:3px; }
+    .team-info .role { font-size:10.5px; color:var(--amber); font-weight:600; letter-spacing:1.5px; text-transform:uppercase; }
+    .team-info p   { font-size:13px; color:var(--stone); line-height:1.65; margin-top:12px; }
+
+    /* BÉNÉVOLES */
+    .volunteers { padding:100px 0; background:var(--sand); }
+    .vol-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:56px; }
+    .vol-card { background:var(--white); border-radius:4px; padding:28px 24px; border:1px solid var(--line); display:flex; align-items:center; gap:16px; transition:box-shadow .3s; }
+    .vol-card:hover { box-shadow:0 8px 32px rgba(0,0,0,.08); }
+    .vol-avatar { width:52px; height:52px; border-radius:50%; background:var(--sage-l); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+    .vol-info h4 { font-size:14px; font-weight:600; }
+    .vol-info span { font-size:11px; color:var(--stone); text-transform:uppercase; letter-spacing:1px; }
+
+    /* REJOINDRE */
+    .join { padding:100px 0; background:var(--sage-d); color:var(--white); }
+    .join .container { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .join h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4vw,52px); font-weight:700; color:var(--white); margin-bottom:16px; }
+    .join h2 em { color:var(--amber-l); font-style:italic; }
+    .join p { font-size:15px; color:rgba(255,255,255,.6); line-height:1.8; margin-bottom:32px; }
+    .join-cards { display:flex; flex-direction:column; gap:16px; }
+    .join-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:4px; padding:22px 24px; display:flex; align-items:center; gap:16px; transition:background .3s; }
+    .join-card:hover { background:rgba(255,255,255,.1); }
+    .join-card-icon { font-size:28px; flex-shrink:0; }
+    .join-card h4 { font-size:14px; font-weight:600; color:var(--white); }
+    .join-card p  { font-size:12.5px; color:rgba(255,255,255,.5); margin-top:3px; }
+
+    @media(max-width:1024px){
+      .team-grid { grid-template-columns:repeat(2,1fr); }
+      .vol-grid  { grid-template-columns:1fr 1fr; }
+      .join .container { grid-template-columns:1fr; gap:48px; }
+    }
+    @media(max-width:768px){
+      .vol-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+      <div class="nav-logo-name"><strong>ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+    </a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li>
+      <li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li>
+      <li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-ghost" style="padding:10px 20px;font-size:12px;">Bénévolat</a>
+      <a href="contact.html" class="btn btn-amber" style="padding:10px 20px;font-size:12px;">Faire un don</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-img">
+    <!-- IMAGE : images/image17.jpg -->
+    <img src="images/image17.jpg" alt="Notre Équipe" />
+  </div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> › <span>Équipe</span></div>
+      <span class="tag">Les visages de l'ONG</span>
+      <h1 class="page-title">Notre <em>Équipe</em></h1>
+      <p>Des femmes et des hommes passionnés qui donnent chaque jour pour transformer des vies au Burkina Faso.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ÉQUIPE DIRIGEANTE -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Direction &amp; coordination</span>
+      <h2 class="title">L'équipe <em>dirigeante</em></h2>
+    </div>
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <!-- IMAGE ÉQUIPE 1 → Remplacer par : images/equipe/presidente.jpg -->
+          <img src="images/impact.jpg" alt="Présidente" />
+        </div>
+        <div class="team-info">
+          <h3>Présidente</h3>
+          <div class="role">Direction Exécutive</div>
+          <p>Fondatrice et âme de l'ONG depuis 2012. Elle porte la vision d'un Burkina Faso où chaque femme et chaque enfant a accès à l'éducation.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal" style="transition-delay:.1s">
+        <div class="team-photo">
+          <!-- IMAGE ÉQUIPE 2 → Remplacer par : images/equipe/directeur.jpg -->
+          <img src="images/image18.jpg" alt="Directeur des Programmes" />
+        </div>
+        <div class="team-info">
+          <h3>Directeur des Programmes</h3>
+          <div class="role">Coordination</div>
+          <p>Garant de la qualité des interventions, il coordonne les équipes terrain dans les 12 provinces d'intervention.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal" style="transition-delay:.2s">
+        <div class="team-photo">
+          <!-- IMAGE ÉQUIPE 3 → Remplacer par : images/equipe/responsable.jpg -->
+          <img src="images/acceuille.jpg" alt="Responsable Éducation" />
+        </div>
+        <div class="team-info">
+          <h3>Responsable Éducation</h3>
+          <div class="role">Programme Éducatif</div>
+          <p>Elle pilote les bourses scolaires et les centres de soutien en lien direct avec les familles et enseignants.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal" style="transition-delay:.3s">
+        <div class="team-photo">
+          <!-- IMAGE ÉQUIPE 4 → Remplacer par : images/equipe/chargee.jpg -->
+          <img src="images/programme2.jpg" alt="Chargée Autonomisation" />
+        </div>
+        <div class="team-info">
+          <h3>Chargée Autonomisation</h3>
+          <div class="role">Programme Femmes</div>
+          <p>Elle accompagne les femmes dans leurs projets entrepreneuriaux et anime les clubs de leadership dans les provinces.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BÉNÉVOLES -->
+<section class="volunteers">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Nos bénévoles</span>
+      <h2 class="title">Ils &amp; elles <em>s'engagent</em></h2>
+      <p class="subtitle">Plus de 50 bénévoles actifs soutiennent nos programmes sur le terrain chaque année.</p>
+    </div>
+    <div class="vol-grid reveal">
+      <div class="vol-card"><div class="vol-avatar">👩🏾‍🏫</div><div class="vol-info"><h4>Enseignantes bénévoles</h4><span>Soutien scolaire</span></div></div>
+      <div class="vol-card"><div class="vol-avatar">👨🏾‍💻</div><div class="vol-info"><h4>Formateurs en informatique</h4><span>Formation professionnelle</span></div></div>
+      <div class="vol-card"><div class="vol-avatar">👩🏾‍⚕️</div><div class="vol-info"><h4>Professionnelles de santé</h4><span>Sensibilisation santé</span></div></div>
+      <div class="vol-card"><div class="vol-avatar">📊</div><div class="vol-info"><h4>Experts en gestion</h4><span>Entrepreneuriat féminin</span></div></div>
+      <div class="vol-card"><div class="vol-avatar">📸</div><div class="vol-info"><h4>Communicants &amp; journalistes</h4><span>Communication ONG</span></div></div>
+      <div class="vol-card"><div class="vol-avatar">🚗</div><div class="vol-info"><h4>Chauffeurs &amp; logistique</h4><span>Missions de terrain</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REJOINDRE -->
+<section class="join">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag" style="color:var(--amber-l)">Devenez acteur du changement</span>
+      <h2>Rejoignez <em>l'équipe</em></h2>
+      <p>Nous cherchons en permanence des bénévoles, stagiaires et partenaires engagés pour renforcer nos capacités d'action.</p>
+      <a href="contact.html" class="btn btn-amber">Postuler comme bénévole →</a>
+    </div>
+    <div class="join-cards reveal" style="transition-delay:.15s">
+      <div class="join-card">
+        <div class="join-card-icon">🎓</div>
+        <div><h4>Stagiaires &amp; étudiants</h4><p>Stages de 3 à 6 mois dans nos programmes de terrain.</p></div>
+      </div>
+      <div class="join-card">
+        <div class="join-card-icon">✊🏾</div>
+        <div><h4>Bénévoles ponctuels</h4><p>Intervenez lors de nos événements et ateliers communautaires.</p></div>
+      </div>
+      <div class="join-card">
+        <div class="join-card-icon">🤝</div>
+        <div><h4>Partenaires institutionnels</h4><p>Co-construisez des projets à fort impact avec notre ONG.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+          <div class="nav-logo-name"><strong style="color:white">ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+        </a>
+        <p>Éduquer, autonomiser et transformer les vies au Burkina Faso depuis 2012.</p>
+        <div class="footer-socials"><a class="footer-social" href="#">📘</a><a class="footer-social" href="#">🐦</a><a class="footer-social" href="#">📸</a><a class="footer-social" href="#">▶️</a></div>
+      </div>
+      <div class="footer-col"><h5>Pages</h5><ul><li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li><li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li></ul></div>
+      <div class="footer-col"><h5>Agir</h5><ul><li><a href="contact.html">Faire un don</a></li><li><a href="contact.html">Bénévolat</a></li><li><a href="contact.html">Parrainer une élève</a></li></ul></div>
+      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="#">Statuts</a></li><li><a href="#">Rapport annuel</a></li><li><a href="#">Transparence</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ATTous-Yennenga — By KF — ONG Burkina Faso.</p><p>Fait avec ❤️ au Burkina Faso</p></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTous-Yennenga — Notre Mission</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; padding:100px 0; }
+    .about-visual { position:relative; }
+    .about-img-main { width:100%; aspect-ratio:3/4; border-radius:4px; overflow:hidden; }
+    .about-img-main img { width:100%; height:100%; object-fit:cover; display:block; }
+    .about-float { position:absolute; bottom:-28px; right:-28px; background:var(--amber); border-radius:4px; padding:26px 30px; color:var(--white); box-shadow:0 20px 60px rgba(200,136,42,.35); }
+    .about-float .big { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:700; line-height:1; display:block; }
+    .about-float small { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; opacity:.85; }
+    .about-accent { position:absolute; top:-20px; left:-20px; width:80px; height:80px; border:2px solid var(--sage); border-radius:50%; opacity:.3; }
+    .about-quote { border-left:3px solid var(--amber); padding:18px 24px; background:var(--sand); border-radius:0 4px 4px 0; margin:32px 0; }
+    .about-quote p    { font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; line-height:1.65; }
+    .about-quote cite { display:block; margin-top:10px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--stone); font-style:normal; }
+
+    /* VALEURS */
+    .values { padding:100px 0; background:var(--sand); }
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+    .value-card { background:var(--white); border-radius:4px; padding:36px 30px; border:1px solid var(--line); transition:box-shadow .3s,transform .3s; }
+    .value-card:hover { box-shadow:0 16px 48px rgba(0,0,0,.08); transform:translateY(-4px); }
+    .value-icon { font-size:40px; display:block; margin-bottom:18px; }
+    .value-card h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; margin-bottom:10px; }
+    .value-card p { font-size:13.5px; color:var(--stone); line-height:1.75; }
+    .value-num { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:700; color:rgba(0,0,0,.05); float:right; line-height:1; margin-top:-10px; }
+
+    /* HISTOIRE */
+    .history { padding:100px 0; }
+    .timeline { position:relative; margin-top:60px; }
+    .timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line); transform:translateX(-50%); }
+    .tl-item { display:grid; grid-template-columns:1fr 60px 1fr; gap:0; margin-bottom:48px; align-items:center; }
+    .tl-item:nth-child(even) .tl-left  { order:3; text-align:left; padding-left:40px; }
+    .tl-item:nth-child(even) .tl-dot   { order:2; }
+    .tl-item:nth-child(even) .tl-right { order:1; text-align:right; padding-right:40px; }
+    .tl-left  { text-align:right; padding-right:40px; }
+    .tl-right { padding-left:40px; }
+    .tl-dot { display:flex; align-items:center; justify-content:center; }
+    .tl-dot span { width:14px; height:14px; background:var(--amber); border-radius:50%; display:block; border:3px solid var(--white); box-shadow:0 0 0 2px var(--amber); }
+    .tl-year { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--amber); margin-bottom:6px; }
+    .tl-content h4 { font-size:15px; font-weight:600; margin-bottom:6px; }
+    .tl-content p  { font-size:13px; color:var(--stone); line-height:1.7; }
+    .tl-empty { }
+
+    /* PHOTO GALERIE */
+    .gallery { padding:80px 0; background:var(--sand); }
+    .gallery-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:48px; }
+    .gallery-item { border-radius:4px; overflow:hidden; aspect-ratio:4/3; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+    .gallery-item:hover img { transform:scale(1.05); }
+    .gallery-item.tall { grid-row:span 2; aspect-ratio:unset; }
+
+    @media(max-width:1024px){
+      .mission-grid { grid-template-columns:1fr; gap:48px; padding:60px 0; }
+      .values-grid { grid-template-columns:1fr 1fr; }
+      .timeline::before { left:20px; }
+      .tl-item { grid-template-columns:40px 1fr; }
+      .tl-item .tl-left, .tl-item:nth-child(even) .tl-right { display:none; }
+      .tl-item .tl-right, .tl-item:nth-child(even) .tl-left { order:2; padding:0 0 0 20px; text-align:left; }
+      .tl-dot { order:1; justify-content:flex-start; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px){
+      .values-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo ATTous-Yennenga" /></div>
+      <div class="nav-logo-name"><strong>ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+    </a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="mission.html">Notre Mission</a></li>
+      <li><a href="programmes.html">Programmes</a></li>
+      <li><a href="impact.html">Impact</a></li>
+      <li><a href="equipe.html">Équipe</a></li>
+      <li><a href="actualites.html">Actualités</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-ghost" style="padding:10px 20px;font-size:12px;">Bénévolat</a>
+      <a href="contact.html" class="btn btn-amber" style="padding:10px 20px;font-size:12px;">Faire un don</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- BANNIÈRE PAGE -->
+<div class="page-hero">
+  <div class="page-hero-img">
+    <!-- IMAGE : images/image18.jpg -->
+    <img src="images/image18.jpg" alt="Notre Mission — communauté ATTous-Yennenga" />
+  </div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> › <span>Notre Mission</span></div>
+      <span class="tag">Qui sommes-nous</span>
+      <h1 class="page-title">Notre <em>Mission</em></h1>
+      <p>Depuis 2012, nous agissons pour l'éducation et l'autonomisation des femmes et des jeunes au Burkina Faso.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION PRINCIPALE -->
+<div class="container">
+  <div class="mission-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <!-- IMAGE : images/acceuille.jpg -->
+        <img src="images/acceuille.jpg" alt="Jeunes filles ATTous-Yennenga" />
+      </div>
+      <div class="about-float"><span class="big">2012</span><small>Année de fondation</small></div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <span class="tag">Notre identité</span>
+      <h2 class="title">Qui sommes-<em>nous</em> ?</h2>
+      <p class="subtitle">ATTous-Yennenga est une organisation non gouvernementale burkinabè dédiée à l'éducation des jeunes et à l'autonomisation des femmes.</p>
+      <div class="about-quote">
+        <p>« Comme Yennenga, qui refusait les frontières imposées, nous aidons chaque femme et chaque jeune à tracer son propre chemin. »</p>
+        <cite>— La Présidente, ATTous-Yennenga</cite>
+      </div>
+      <p class="subtitle" style="margin-top:0;">Nous croyons qu'une société juste commence par l'accès au savoir et à l'indépendance économique des femmes. De la construction de salles de classe à la formation en entrepreneuriat, chaque action est ancrée dans les réalités locales.</p>
+      <div style="margin-top:28px;"><a href="contact.html" class="btn btn-amber">Rejoindre la cause →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOS VALEURS -->
+<section class="values">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Ce qui nous guide</span>
+      <h2 class="title">Nos <em>valeurs</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-num">01</span>
+        <span class="value-icon">💡</span>
+        <h3>Innovation sociale</h3>
+        <p>Des approches novatrices adaptées aux réalités locales africaines. Nous cherchons sans cesse des solutions durables pour les communautés.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:.1s">
+        <span class="value-num">02</span>
+        <span class="value-icon">🤝</span>
+        <h3>Solidarité</h3>
+        <p>Ensemble, nous construisons des communautés résilientes. Aucune femme, aucun enfant ne devrait être laissé de côté.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:.2s">
+        <span class="value-num">03</span>
+        <span class="value-icon">🌱</span>
+        <h3>Durabilité</h3>
+        <p>Des actions pérennes respectant l'environnement et les générations futures. Nous construisons pour demain.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:.1s">
+        <span class="value-num">04</span>
+        <span class="value-icon">✊🏾</span>
+        <h3>Autonomisation</h3>
+        <p>Donner à chaque femme les moyens de décider de sa propre vie. L'indépendance économique est un droit fondamental.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:.2s">
+        <span class="value-num">05</span>
+        <span class="value-icon">📚</span>
+        <h3>Éducation</h3>
+        <p>Le savoir est la clé de toutes les libertés. Nous plaçons l'éducation au cœur de chaque programme que nous menons.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:.3s">
+        <span class="value-num">06</span>
+        <span class="value-icon">🌍</span>
+        <h3>Enracinement local</h3>
+        <p>Nous agissons depuis le terrain, avec les communautés, en respectant les cultures et les savoirs locaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTRE HISTOIRE -->
+<section class="history">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="tag">Depuis 2012</span>
+      <h2 class="title">Notre <em>histoire</em></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-year">2012</div></div>
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-right tl-content"><h4>Fondation de l'ONG</h4><p>ATTous-Yennenga est créée à Ouagadougou avec pour mission d'agir pour l'éducation et l'autonomisation des femmes.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left tl-content"><h4>Premiers centres scolaires</h4><p>Ouverture des premières salles de soutien scolaire et octroi des premières bourses à des jeunes filles.</p></div>
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-right"><div class="tl-year">2015</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-year">2018</div></div>
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-right tl-content"><h4>Programme d'alphabétisation</h4><p>Lancement des centres d'alphabétisation pour femmes adultes dans 3 provinces du Burkina Faso.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left tl-content"><h4>Forum Yennenga</h4><p>Premier Forum Yennenga, événement annuel rassemblant des centaines de jeunes femmes leaders.</p></div>
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-right"><div class="tl-year">2021</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-year">2025</div></div>
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-right tl-content"><h4>Expansion nationale</h4><p>12+ provinces couvertes, 5 000+ bénéficiaires, et un nouveau centre d'alphabétisation à Koudougou.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE PHOTOS -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Sur le terrain</span>
+      <h2 class="title">Nos <em>actions</em> en images</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <!-- IMAGE : images/acceuille.jpg -->
+      <div class="gallery-item tall"><img src="images/acceuille.jpg" alt="Jeunes filles en formation" /></div>
+      <!-- IMAGE : images/image17.jpg -->
+      <div class="gallery-item"><img src="images/image17.jpg" alt="Activité communautaire" /></div>
+      <!-- IMAGE : images/programme2.jpg -->
+      <div class="gallery-item"><img src="images/programme2.jpg" alt="Programme éducatif" /></div>
+      <!-- IMAGE : images/image18.jpg -->
+      <div class="gallery-item"><img src="images/image18.jpg" alt="Communauté réunie" /></div>
+      <!-- IMAGE : images/impact.jpg -->
+      <div class="gallery-item"><img src="images/impact.jpg" alt="Femmes autonomisées" /></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+          <div class="nav-logo-name"><strong style="color:white">ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+        </a>
+        <p>Éduquer, autonomiser et transformer les vies au Burkina Faso depuis 2012.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="#">📘</a><a class="footer-social" href="#">🐦</a>
+          <a class="footer-social" href="#">📸</a><a class="footer-social" href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Pages</h5><ul>
+        <li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li>
+        <li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li>
+        <li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Agir</h5><ul>
+        <li><a href="contact.html">Faire un don</a></li><li><a href="contact.html">Bénévolat</a></li>
+        <li><a href="contact.html">Parrainer une élève</a></li><li><a href="contact.html">Partenariat</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Organisation</h5><ul>
+        <li><a href="#">Statuts</a></li><li><a href="#">Rapport annuel</a></li>
+        <li><a href="#">Transparence</a></li><li><a href="#">Mentions légales</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ATTous-Yennenga — By KF — ONG Burkina Faso. Tous droits réservés.</p>
+      <p>Fait avec ❤️ au Burkina Faso</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

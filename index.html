@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTous-Yennenga — Accueil</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HERO ACCUEIL ── */
+    .hero {
+      min-height:100vh;
+      display:grid; grid-template-columns:1fr 1fr;
+      padding-top:var(--nav-h);
+      overflow:hidden;
+    }
+    .hero-left {
+      display:flex; flex-direction:column; justify-content:center;
+      padding:80px 60px 80px 40px;
+      background:var(--sand); position:relative;
+    }
+    .hero-left::before {
+      content:''; position:absolute; top:0; right:0;
+      width:1px; height:100%;
+      background:linear-gradient(to bottom,transparent,var(--line) 30%,var(--line) 70%,transparent);
+    }
+    .hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+    .hero-eyebrow .line { width:24px; height:1px; background:var(--amber); }
+    .hero-eyebrow span { font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--amber); font-weight:600; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(44px,5vw,74px); font-weight:700; line-height:1.05; color:var(--ink); }
+    .hero h1 em     { font-style:italic; color:var(--sage); display:block; }
+    .hero h1 strong { color:var(--amber); }
+    .hero-desc { font-size:15.5px; line-height:1.85; color:var(--stone); margin:24px 0 36px; max-width:460px; }
+    .hero-ctas { display:flex; gap:12px; flex-wrap:wrap; }
+    .hero-proof { display:flex; gap:32px; margin-top:52px; padding-top:32px; border-top:1px solid var(--line); }
+    .proof-item .num { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--sage); display:block; line-height:1; }
+    .proof-item .lbl { font-size:11px; color:var(--stone); letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
+    .hero-right { display:grid; grid-template-rows:1fr 1fr; background:var(--sage-d); position:relative; overflow:hidden; }
+    .hero-panel { position:relative; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.08); }
+    .hero-panel:last-child { border:none; }
+    .hero-panel img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero-panel-overlay { position:absolute; bottom:0; left:0; right:0; padding:28px 36px; background:linear-gradient(to top,rgba(13,27,15,.92),transparent); }
+    .hero-panel-overlay h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:white; margin-bottom:6px; }
+    .hero-panel-overlay p  { font-size:13px; color:rgba(255,255,255,.7); }
+    .hero-panel-link { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:12px; font-weight:600; color:var(--amber-l); text-decoration:none; letter-spacing:.5px; text-transform:uppercase; transition:gap .2s; }
+    .hero-panel-link:hover { gap:10px; }
+
+    /* ── APERÇU PAGES ── */
+    .pages-preview { padding:100px 0; background:var(--white); }
+    .pages-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:56px; }
+    .page-card {
+      border-radius:4px; overflow:hidden;
+      border:1px solid var(--line);
+      text-decoration:none; color:inherit;
+      transition:box-shadow .3s, transform .3s;
+      display:block;
+    }
+    .page-card:hover { box-shadow:0 16px 48px rgba(0,0,0,.1); transform:translateY(-5px); }
+    .page-card-thumb {
+      height:180px; overflow:hidden; position:relative;
+    }
+    .page-card-thumb img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+    .page-card:hover .page-card-thumb img { transform:scale(1.05); }
+    .page-card-thumb-bg {
+      height:180px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:52px;
+    }
+    .bg1 { background:linear-gradient(135deg,var(--sage-d),var(--sage)); }
+    .bg2 { background:linear-gradient(135deg,#5A2800,var(--amber)); }
+    .bg3 { background:linear-gradient(135deg,#0A2A4A,#2A6AB0); }
+    .page-card-body { padding:24px 22px; }
+    .page-card-body .page-tag { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--amber); font-weight:600; margin-bottom:8px; }
+    .page-card-body h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; margin-bottom:8px; color:var(--ink); }
+    .page-card-body p { font-size:13px; color:var(--stone); line-height:1.7; }
+    .page-card-link { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:12px; font-weight:600; color:var(--sage); letter-spacing:.5px; text-transform:uppercase; transition:gap .2s; }
+    .page-card:hover .page-card-link { gap:10px; color:var(--amber); }
+
+    /* ── CHIFFRES CLÉS ── */
+    .key-numbers { padding:80px 0; background:var(--sage-d); }
+    .numbers-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; margin-top:48px; }
+    .number-cell { background:rgba(255,255,255,.04); padding:40px 32px; text-align:center; }
+    .number-cell .big { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:700; color:var(--amber-l); display:block; line-height:1; }
+    .number-cell p { font-size:12px; color:rgba(255,255,255,.5); margin-top:8px; text-transform:uppercase; letter-spacing:1px; }
+
+    /* ── PARTENAIRES ── */
+    .partners { padding:60px 0; border-top:1px solid var(--line); }
+    .partners .container { display:flex; align-items:center; gap:48px; }
+    .partners-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stone); white-space:nowrap; flex-shrink:0; }
+    .partners-logos { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+    .part-logo { font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(0,0,0,.25); padding:10px 18px; border:1px solid var(--line); border-radius:3px; transition:all .2s; }
+    .part-logo:hover { color:var(--sage); border-color:var(--sage); }
+
+    @media(max-width:1024px){
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-right { display:none; }
+      .hero-left { padding:80px 40px; }
+      .pages-grid { grid-template-columns:1fr 1fr; }
+      .numbers-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px){
+      .pages-grid { grid-template-columns:1fr; }
+      .partners .container { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <img src="images/logo.jpg" alt="Logo ATTous-Yennenga" />
+      </div>
+      <div class="nav-logo-name">
+        <strong>ATTous-Yennenga</strong>
+        <span>ONG · Burkina Faso</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="mission.html">Notre Mission</a></li>
+      <li><a href="programmes.html">Programmes</a></li>
+      <li><a href="impact.html">Impact</a></li>
+      <li><a href="equipe.html">Équipe</a></li>
+      <li><a href="actualites.html">Actualités</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-ghost" style="padding:10px 20px;font-size:12px;">Bénévolat</a>
+      <a href="contact.html" class="btn btn-amber" style="padding:10px 20px;font-size:12px;">Faire un don</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="line"></span>
+      <span>Fondée au Burkina Faso</span>
+    </div>
+    <h1>Éduquer,<br><em>autonomiser,</em><strong>transformer.</strong></h1>
+    <p class="hero-desc">ATTous-Yennenga œuvre pour l'accès à l'éducation et l'autonomisation des femmes et des jeunes au Burkina Faso. Inspirée par la Princesse Yennenga, nous agissons avec courage pour bâtir un avenir équitable.</p>
+    <div class="hero-ctas">
+      <a href="programmes.html" class="btn btn-dark">Nos programmes →</a>
+      <a href="contact.html" class="btn btn-ghost">Nous soutenir</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item"><span class="num">5 000+</span><span class="lbl">Bénéficiaires</span></div>
+      <div class="proof-item"><span class="num">12+</span><span class="lbl">Années d'action</span></div>
+      <div class="proof-item"><span class="num">30+</span><span class="lbl">Projets réalisés</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- IMAGE : images/acceuille.jpg -->
+    <div class="hero-panel">
+      <img src="images/acceuille.jpg" alt="Éducation — jeunes filles en formation" />
+      <div class="hero-panel-overlay">
+        <h3>Éducation &amp; Formation</h3>
+        <p>Bourses scolaires, soutien et alphabétisation</p>
+        <a href="programmes.html" class="hero-panel-link">Découvrir →</a>
+      </div>
+    </div>
+    <!-- IMAGE : images/impact.jpg -->
+    <div class="hero-panel">
+      <img src="images/impact.jpg" alt="Autonomisation des femmes" />
+      <div class="hero-panel-overlay">
+        <h3>Autonomisation des femmes</h3>
+        <p>Entrepreneuriat, micro-crédit et leadership</p>
+        <a href="programmes.html" class="hero-panel-link">Découvrir →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Éducation pour toutes</span><span class="dot">✦</span>
+    <span>Autonomisation des femmes</span><span class="dot">✦</span>
+    <span>Formation professionnelle</span><span class="dot">✦</span>
+    <span>Bourses scolaires</span><span class="dot">✦</span>
+    <span>Leadership féminin</span><span class="dot">✦</span>
+    <span>Burkina Faso</span><span class="dot">✦</span>
+    <span>Éducation pour toutes</span><span class="dot">✦</span>
+    <span>Autonomisation des femmes</span><span class="dot">✦</span>
+    <span>Formation professionnelle</span><span class="dot">✦</span>
+    <span>Bourses scolaires</span><span class="dot">✦</span>
+    <span>Leadership féminin</span><span class="dot">✦</span>
+    <span>Burkina Faso</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ══ APERÇU DES PAGES ══ -->
+<section class="pages-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Explorez notre site</span>
+      <h2 class="title">Tout ce que nous <em>faisons</em></h2>
+    </div>
+    <div class="pages-grid">
+
+      <a href="mission.html" class="page-card reveal">
+        <div class="page-card-thumb">
+          <!-- IMAGE : images/image18.jpg -->
+          <img src="images/image18.jpg" alt="Notre Mission" />
+        </div>
+        <div class="page-card-body">
+          <div class="page-tag">Qui sommes-nous</div>
+          <h3>Notre Mission</h3>
+          <p>Découvrez nos valeurs, notre histoire et la vision qui guide chacune de nos actions depuis 2012.</p>
+          <span class="page-card-link">Lire →</span>
+        </div>
+      </a>
+
+      <a href="programmes.html" class="page-card reveal" style="transition-delay:.1s">
+        <div class="page-card-thumb">
+          <!-- IMAGE : images/programme.jpg -->
+          <img src="images/programme.jpg" alt="Nos Programmes" />
+        </div>
+        <div class="page-card-body">
+          <div class="page-tag">Ce que nous faisons</div>
+          <h3>Programmes</h3>
+          <p>Éducation, alphabétisation, formation professionnelle et autonomisation des femmes.</p>
+          <span class="page-card-link">Lire →</span>
+        </div>
+      </a>
+
+      <a href="impact.html" class="page-card reveal" style="transition-delay:.2s">
+        <div class="page-card-thumb">
+          <!-- IMAGE : images/programme2.jpg -->
+          <img src="images/programme2.jpg" alt="Notre Impact" />
+        </div>
+        <div class="page-card-body">
+          <div class="page-tag">Notre bilan</div>
+          <h3>Impact</h3>
+          <p>Les chiffres, témoignages et résultats concrets de nos actions sur le terrain.</p>
+          <span class="page-card-link">Lire →</span>
+        </div>
+      </a>
+
+      <a href="equipe.html" class="page-card reveal" style="transition-delay:.1s">
+        <div class="page-card-thumb bg1 page-card-thumb-bg">👩🏾‍💼</div>
+        <div class="page-card-body">
+          <div class="page-tag">Les visages de l'ONG</div>
+          <h3>Notre Équipe</h3>
+          <p>Rencontrez les femmes et hommes engagés qui portent la mission ATTous-Yennenga chaque jour.</p>
+          <span class="page-card-link">Lire →</span>
+        </div>
+      </a>
+
+      <a href="actualites.html" class="page-card reveal" style="transition-delay:.2s">
+        <div class="page-card-thumb">
+          <!-- IMAGE : images/image17.jpg -->
+          <img src="images/image17.jpg" alt="Actualités" />
+        </div>
+        <div class="page-card-body">
+          <div class="page-tag">Restez informés</div>
+          <h3>Actualités</h3>
+          <p>Suivez nos derniers événements, articles et annonces de l'ONG ATTous-Yennenga.</p>
+          <span class="page-card-link">Lire →</span>
+        </div>
+      </a>
+
+      <a href="contact.html" class="page-card reveal" style="transition-delay:.3s">
+        <div class="page-card-thumb bg2 page-card-thumb-bg">🤝</div>
+        <div class="page-card-body">
+          <div class="page-tag">Nous rejoindre</div>
+          <h3>Contact &amp; Don</h3>
+          <p>Faites un don, devenez bénévole ou proposez un partenariat pour soutenir notre cause.</p>
+          <span class="page-card-link">Nous contacter →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHIFFRES CLÉS ══ -->
+<section class="key-numbers">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="tag" style="color:rgba(255,255,255,.4)">Notre bilan</span>
+      <h2 class="title" style="color:white">L'impact en <em>chiffres</em></h2>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="number-cell"><span class="big">5k+</span><p>Bénéficiaires directs</p></div>
+      <div class="number-cell"><span class="big">800+</span><p>Femmes alphabétisées</p></div>
+      <div class="number-cell"><span class="big">150+</span><p>Bourses / an</p></div>
+      <div class="number-cell"><span class="big">30+</span><p>Projets réalisés</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARTENAIRES ══ -->
+<section class="partners">
+  <div class="container">
+    <p class="partners-label">Nos partenaires</p>
+    <div class="partners-logos">
+      <div class="part-logo">PNUD</div>
+      <div class="part-logo">UNICEF</div>
+      <div class="part-logo">Union Européenne</div>
+      <div class="part-logo">Gouvernement BF</div>
+      <div class="part-logo">OIF</div>
+      <div class="part-logo">AFD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+          <div class="nav-logo-name"><strong style="color:white">ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+        </a>
+        <p>Éduquer, autonomiser et transformer les vies au Burkina Faso depuis 2012.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="#">📘</a><a class="footer-social" href="#">🐦</a>
+          <a class="footer-social" href="#">📸</a><a class="footer-social" href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Pages</h5><ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="mission.html">Notre Mission</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="equipe.html">Équipe</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Agir</h5><ul>
+        <li><a href="contact.html">Faire un don</a></li>
+        <li><a href="contact.html">Devenir bénévole</a></li>
+        <li><a href="contact.html">Parrainer une élève</a></li>
+        <li><a href="contact.html">Partenariat</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Organisation</h5><ul>
+        <li><a href="#">Statuts</a></li>
+        <li><a href="#">Rapport annuel</a></li>
+        <li><a href="#">Transparence</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ATTous-Yennenga — By KF — ONG Burkina Faso. Tous droits réservés.</p>
+      <p>Fait avec ❤️ au Burkina Faso</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

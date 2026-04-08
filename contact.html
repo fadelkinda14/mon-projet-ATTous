@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTous-Yennenga — Contact &amp; Don</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-section { padding:100px 0; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:start; }
+    .contact-info h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(30px,3.5vw,48px); font-weight:700; margin-bottom:16px; }
+    .contact-info h2 em { color:var(--sage); font-style:italic; }
+    .contact-info p { font-size:15px; color:var(--stone); line-height:1.8; margin-bottom:40px; }
+    .contact-items { display:flex; flex-direction:column; gap:16px; margin-bottom:40px; }
+    .contact-item { display:flex; align-items:center; gap:14px; }
+    .ci-icon { width:44px; height:44px; flex-shrink:0; background:var(--sage-l); border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+    .ci-text strong { display:block; font-size:11px; color:var(--stone); letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; }
+    .ci-text span { font-size:14px; color:var(--ink); }
+
+    .contact-form { background:var(--sand); border-radius:4px; padding:48px 44px; border:1px solid var(--line); }
+    .contact-form h3 { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; margin-bottom:28px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .fg { margin-bottom:16px; }
+    .fg label { display:block; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--stone); margin-bottom:7px; font-weight:600; }
+    .fg input,.fg select,.fg textarea { width:100%; background:var(--white); border:1.5px solid var(--line); border-radius:3px; padding:11px 14px; color:var(--ink); font-family:inherit; font-size:14px; outline:none; transition:border-color .2s; appearance:none; }
+    .fg input:focus,.fg textarea:focus,.fg select:focus { border-color:var(--amber); }
+    .fg textarea { height:110px; resize:none; }
+    .btn-form { width:100%; margin-top:6px; background:var(--amber); color:var(--white); border:none; cursor:pointer; padding:15px; border-radius:3px; font-family:inherit; font-size:14px; font-weight:700; transition:all .25s; }
+    .btn-form:hover { background:#b07320; transform:translateY(-1px); }
+
+    /* DON */
+    .don-section { padding:100px 0; background:var(--sand); }
+    .don-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .don-amounts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:28px 0; }
+    .don-btn { background:var(--white); border:1.5px solid var(--line); border-radius:3px; padding:16px; text-align:center; cursor:pointer; font-family:inherit; transition:all .2s; }
+    .don-btn:hover, .don-btn.selected { background:var(--amber); color:var(--white); border-color:var(--amber); }
+    .don-btn .amount { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; display:block; }
+    .don-btn small { font-size:11px; color:var(--stone); }
+    .don-btn:hover small, .don-btn.selected small { color:rgba(255,255,255,.7); }
+    .don-custom { width:100%; background:var(--white); border:1.5px solid var(--line); border-radius:3px; padding:13px 16px; font-family:inherit; font-size:15px; outline:none; margin-bottom:16px; transition:border-color .2s; }
+    .don-custom:focus { border-color:var(--amber); }
+    .don-impact { background:var(--sage-d); border-radius:4px; padding:40px; color:var(--white); }
+    .don-impact h3 { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; margin-bottom:20px; }
+    .don-impact h3 em { color:var(--amber-l); font-style:italic; }
+    .don-impact-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .don-impact-list li { font-size:14px; color:rgba(255,255,255,.7); display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+    .don-impact-list li::before { content:'→'; color:var(--amber-l); font-weight:700; flex-shrink:0; }
+
+    @media(max-width:1024px){
+      .contact-grid,.don-grid { grid-template-columns:1fr; gap:48px; }
+      .contact-form { padding:32px 24px; }
+    }
+    @media(max-width:768px){
+      .form-row { grid-template-columns:1fr; }
+      .don-amounts { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+      <div class="nav-logo-name"><strong>ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+    </a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li>
+      <li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li>
+      <li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-ghost" style="padding:10px 20px;font-size:12px;">Bénévolat</a>
+      <a href="contact.html" class="btn btn-amber" style="padding:10px 20px;font-size:12px;">Faire un don</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-img">
+    <!-- IMAGE : images/image18.jpg -->
+    <img src="images/image18.jpg" alt="Contact ATTous-Yennenga" />
+  </div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> › <span>Contact</span></div>
+      <span class="tag">Agissons ensemble</span>
+      <h1 class="page-title">Nous <em>contacter</em></h1>
+      <p>Faites un don, devenez bénévole ou proposez un partenariat. Toutes les formes d'engagement sont les bienvenues.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAIRE CONTACT -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="tag">Coordonnées</span>
+        <h2>Parlons de <em>votre engagement</em></h2>
+        <p>Que vous souhaitiez faire un don, devenir bénévole ou nouer un partenariat, notre équipe est à votre écoute.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div class="ci-text"><strong>Adresse</strong><span>Ouagadougou, Burkina Faso</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📧</div>
+            <div class="ci-text"><strong>Email</strong><span>contact@attous-yennenga.org</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div class="ci-text"><strong>Téléphone</strong><span>+226 XX XX XX XX</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📘</div>
+            <div class="ci-text"><strong>Facebook</strong><span>ATTous-Yennenga</span></div>
+          </div>
+        </div>
+        <a href="programmes.html" class="btn btn-dark">Voir nos programmes →</a>
+      </div>
+      <div class="contact-form reveal" style="transition-delay:.15s">
+        <h3>Envoyez-nous un message</h3>
+        <div class="form-row">
+          <div class="fg"><label>Prénom</label><input type="text" placeholder="Votre prénom" /></div>
+          <div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom" /></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com" /></div>
+        <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+226 XX XX XX XX" /></div>
+        <div class="fg">
+          <label>Je souhaite</label>
+          <select>
+            <option>Faire un don</option>
+            <option>Devenir bénévole</option>
+            <option>Proposer un partenariat</option>
+            <option>Parrainer une jeune fille</option>
+            <option>S'inscrire au Forum Yennenga</option>
+            <option>Obtenir des informations</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+        <button class="btn-form" id="sendBtn">Envoyer le message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIRE UN DON -->
+<section class="don-section">
+  <div class="container">
+    <div class="don-grid">
+      <div class="reveal">
+        <span class="tag">Soutenez-nous</span>
+        <h2 class="title">Faire un <em>don</em></h2>
+        <p class="subtitle">Chaque franc CFA investi dans l'éducation d'une jeune fille rapporte à toute la communauté.</p>
+        <div class="don-amounts">
+          <button class="don-btn selected"><span class="amount">5 000</span><small>FCFA</small></button>
+          <button class="don-btn"><span class="amount">10 000</span><small>FCFA</small></button>
+          <button class="don-btn"><span class="amount">25 000</span><small>FCFA</small></button>
+          <button class="don-btn"><span class="amount">50 000</span><small>FCFA</small></button>
+          <button class="don-btn"><span class="amount">100 000</span><small>FCFA</small></button>
+          <button class="don-btn"><span class="amount">Libre</span><small>Montant</small></button>
+        </div>
+        <input class="don-custom" type="number" placeholder="Montant personnalisé en FCFA" />
+        <button class="btn btn-amber" style="width:100%;justify-content:center;">Faire un don maintenant →</button>
+      </div>
+      <div class="don-impact reveal" style="transition-delay:.1s">
+        <h3>Votre don <em>en action</em></h3>
+        <ul class="don-impact-list">
+          <li>5 000 FCFA = 1 kit scolaire complet pour une élève</li>
+          <li>10 000 FCFA = 1 mois de cours de soutien pour 5 élèves</li>
+          <li>25 000 FCFA = 3 mois d'alphabétisation pour une femme</li>
+          <li>50 000 FCFA = 1 formation professionnelle complète</li>
+          <li>100 000 FCFA = 1 bourse scolaire annuelle complète</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark"><img src="images/logo.jpg" alt="Logo" /></div>
+          <div class="nav-logo-name"><strong style="color:white">ATTous-Yennenga</strong><span>ONG · Burkina Faso</span></div>
+        </a>
+        <p>Éduquer, autonomiser et transformer les vies au Burkina Faso depuis 2012.</p>
+        <div class="footer-socials"><a class="footer-social" href="#">📘</a><a class="footer-social" href="#">🐦</a><a class="footer-social" href="#">📸</a><a class="footer-social" href="#">▶️</a></div>
+      </div>
+      <div class="footer-col"><h5>Pages</h5><ul><li><a href="index.html">Accueil</a></li><li><a href="mission.html">Notre Mission</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="impact.html">Impact</a></li><li><a href="equipe.html">Équipe</a></li><li><a href="actualites.html">Actualités</a></li></ul></div>
+      <div class="footer-col"><h5>Agir</h5><ul><li><a href="contact.html">Faire un don</a></li><li><a href="contact.html">Bénévolat</a></li><li><a href="contact.html">Parrainer une élève</a></li></ul></div>
+      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="#">Statuts</a></li><li><a href="#">Rapport annuel</a></li><li><a href="#">Transparence</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ATTous-Yennenga — By KF — ONG Burkina Faso.</p><p>Fait avec ❤️ au Burkina Faso</p></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.don-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.don-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
